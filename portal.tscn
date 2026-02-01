@@ -1,0 +1,158 @@
+[gd_scene load_steps=24 format=3 uid="uid://csbr17da3mcx8"]
+
+[ext_resource type="Texture2D" uid="uid://bf7e8q8x25xrd" path="res://textures/grass.jpg" id="1_grrij"]
+[ext_resource type="Script" uid="uid://birq8f0tjw4jn" path="res://fly_camera.gd" id="2_0a7dg"]
+[ext_resource type="Texture2D" uid="uid://b8njsoetmuel7" path="res://textures/rock.jpg" id="2_6r214"]
+[ext_resource type="PackedScene" uid="uid://o1bg0vyr88ch" path="res://models/door/door.tscn" id="3_grrij"]
+[ext_resource type="Texture2D" uid="uid://3shkawv2e1lk" path="res://models/rock/textures/rock_color.png" id="4_2pgh4"]
+[ext_resource type="Texture2D" uid="uid://bo17oiqkbchyo" path="res://models/rock/textures/rock_normal.png" id="5_w8rct"]
+[ext_resource type="ArrayMesh" uid="uid://b7i30754itmoa" path="res://models/rock/source/untitled.obj" id="5_wtc1a"]
+[ext_resource type="Script" uid="uid://bcwbstmlf2qqq" path="res://ViewportCamera.cs" id="6_w8rct"]
+[ext_resource type="Shader" uid="uid://0ffwvlcx34fg" path="res://portal.gdshader" id="9_0a7dg"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_w8rct"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_r8kna"]
+sky_material = SubResource("ProceduralSkyMaterial_w8rct")
+
+[sub_resource type="Environment" id="Environment_0a7dg"]
+background_mode = 2
+sky = SubResource("Sky_r8kna")
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2pgh4"]
+albedo_texture = ExtResource("1_grrij")
+uv1_scale = Vector3(2.325, 2.325, 2.325)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_gci8f"]
+size = Vector2(10, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r8kna"]
+render_priority = 1
+transparency = 1
+depth_draw_mode = 1
+albedo_texture = ExtResource("2_6r214")
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0a7dg"]
+render_priority = 1
+transparency = 1
+depth_draw_mode = 1
+albedo_texture = ExtResource("4_2pgh4")
+normal_enabled = true
+normal_texture = ExtResource("5_w8rct")
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w8rct"]
+render_priority = 1
+albedo_texture = ExtResource("2_6r214")
+stencil_flags = 1
+stencil_compare = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jl8kn"]
+depth_draw_mode = 1
+albedo_texture = ExtResource("4_2pgh4")
+normal_enabled = true
+normal_texture = ExtResource("5_w8rct")
+stencil_flags = 1
+stencil_compare = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wtc1a"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0)
+disable_receive_shadows = true
+stencil_mode = 3
+stencil_flags = 2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_wtc1a"]
+material = SubResource("StandardMaterial3D_wtc1a")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_0a7dg"]
+viewport_path = NodePath("ViewportInterior/SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jl8kn"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("9_0a7dg")
+shader_parameter/portal_texture = SubResource("ViewportTexture_0a7dg")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_byaht"]
+
+[node name="Portal" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_0a7dg")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Exterior" type="Node3D" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="Exterior"]
+material_override = SubResource("StandardMaterial3D_2pgh4")
+mesh = SubResource("PlaneMesh_gci8f")
+
+[node name="Camera3D" type="Camera3D" parent="Exterior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 5)
+script = ExtResource("2_0a7dg")
+
+[node name="StencilInterior" type="Node3D" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="StencilInterior"]
+material_override = SubResource("StandardMaterial3D_r8kna")
+mesh = SubResource("PlaneMesh_gci8f")
+
+[node name="Rock" type="MeshInstance3D" parent="StencilInterior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+material_override = SubResource("StandardMaterial3D_0a7dg")
+mesh = ExtResource("5_wtc1a")
+skeleton = NodePath("../..")
+
+[node name="ViewportInterior" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.892456, 0, 0.503252)
+
+[node name="Floor" type="MeshInstance3D" parent="ViewportInterior"]
+material_override = SubResource("StandardMaterial3D_w8rct")
+mesh = SubResource("PlaneMesh_gci8f")
+
+[node name="Rock" type="MeshInstance3D" parent="ViewportInterior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+material_override = SubResource("StandardMaterial3D_jl8kn")
+mesh = ExtResource("5_wtc1a")
+skeleton = NodePath("../..")
+
+[node name="SubViewport" type="SubViewport" parent="ViewportInterior"]
+oversampling = false
+
+[node name="ViewportCamera" type="Camera3D" parent="ViewportInterior/SubViewport" node_paths=PackedStringArray("_mainCamera", "_portalSource", "_portalTarget")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.892456, 3, 5.503252)
+script = ExtResource("6_w8rct")
+_mainCamera = NodePath("../../../Exterior/Camera3D")
+_portalSource = NodePath("../../../ViewportDoor")
+_portalTarget = NodePath("../../PortalTarget")
+
+[node name="PortalTarget" type="Node3D" parent="ViewportInterior"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 2, 0, 0.23)
+
+[node name="StencilDoor" parent="." instance=ExtResource("3_grrij")]
+transform = Transform3D(1.7312318, 0, 0, 0, 1.6791887, 0, 0, 0, 1, -1.9585731, 0, 0.23038721)
+
+[node name="Stencil" type="MeshInstance3D" parent="StencilDoor"]
+transform = Transform3D(0.569397, 0, 0, 0, -4.371139e-08, -1.2818899, 0, 1, -5.6033187e-08, -0.05206099, 1.3302337, 0.08394039)
+mesh = SubResource("PlaneMesh_wtc1a")
+skeleton = NodePath("../..")
+
+[node name="PortalSource" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9857581, 0, 0, 0, -7.339967e-08, -2.1525352, 0, 1, -5.6033187e-08, 1.9098704, 2.2337134, 0.3139404)
+material_override = SubResource("ShaderMaterial_jl8kn")
+mesh = SubResource("PlaneMesh_byaht")
+
+[node name="ViewportDoor" parent="." instance=ExtResource("3_grrij")]
+transform = Transform3D(1.7312318, 0, 0, 0, 1.6791887, 0, 0, 0, 1, 2, 0, 0.23)

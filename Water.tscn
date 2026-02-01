@@ -1,0 +1,43 @@
+[gd_scene load_steps=7 format=3 uid="uid://dmpttwon02yft"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vho56"]
+stencil_mode = 3
+stencil_flags = 2
+
+[sub_resource type="QuadMesh" id="QuadMesh_vho56"]
+material = SubResource("StandardMaterial3D_vho56")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hinnp"]
+stencil_flags = 2
+
+[sub_resource type="TorusMesh" id="TorusMesh_pq8q7"]
+material = SubResource("StandardMaterial3D_hinnp")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pyidc"]
+transparency = 1
+albedo_color = Color(0, 0.73333335, 1, 0.42745098)
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_vvh5c"]
+material = SubResource("StandardMaterial3D_pyidc")
+size = Vector2(10, 10)
+
+[node name="Water" type="Node3D"]
+
+[node name="Boat" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21946633, 0)
+
+[node name="Floor" type="MeshInstance3D" parent="Boat"]
+transform = Transform3D(1.1351515, 0, 0, 0, -4.7288594e-08, 1, 0, -1.0818369, -4.371139e-08, 0, -0.10728824, 0)
+mesh = SubResource("QuadMesh_vho56")
+skeleton = NodePath("../Side")
+
+[node name="Side" type="MeshInstance3D" parent="Boat"]
+mesh = SubResource("TorusMesh_pq8q7")
+skeleton = NodePath("../../Floor")
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_vvh5c")
+skeleton = NodePath("")

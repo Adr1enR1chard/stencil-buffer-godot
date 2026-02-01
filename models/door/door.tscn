@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://o1bg0vyr88ch"]
+
+[ext_resource type="PackedScene" uid="uid://b6w0v5f03fdw0" path="res://models/door/source/Door.fbx" id="1_xcgh3"]
+[ext_resource type="Material" uid="uid://cicthux8lp7s8" path="res://models/door/textures/Door.tres" id="2_2t8le"]
+
+[node name="Door" instance=ExtResource("1_xcgh3")]
+
+[node name="Door" parent="." index="0"]
+material_override = ExtResource("2_2t8le")

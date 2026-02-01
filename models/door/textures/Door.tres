@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" load_steps=6 format=3 uid="uid://cicthux8lp7s8"]
+
+[ext_resource type="Texture2D" uid="uid://81uttyalpt2w" path="res://models/door/textures/Door_001_DefaultMaterial_BaseColor.png" id="1_bslpw"]
+[ext_resource type="Texture2D" uid="uid://dtscv0d8j6ovb" path="res://models/door/textures/DefaultMaterial_Mixed_AO.png" id="2_tok0n"]
+[ext_resource type="Texture2D" uid="uid://ddy7cthx0uij5" path="res://models/door/textures/Door_001_DefaultMaterial_Metallic.png" id="3_4inh0"]
+[ext_resource type="Texture2D" uid="uid://d1j40f85am7cy" path="res://models/door/textures/Door_001_DefaultMaterial_Normal.png" id="4_yc44h"]
+[ext_resource type="Texture2D" uid="uid://bj8bvx0pdiea3" path="res://models/door/textures/Door_001_DefaultMaterial_Roughness.png" id="5_qgk2i"]
+
+[resource]
+albedo_texture = ExtResource("1_bslpw")
+metallic = 1.0
+metallic_texture = ExtResource("3_4inh0")
+roughness_texture = ExtResource("5_qgk2i")
+normal_enabled = true
+normal_texture = ExtResource("4_yc44h")
+ao_enabled = true
+ao_texture = ExtResource("2_tok0n")
